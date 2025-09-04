@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Contact page with accessible client-side validation and a small map plugin embed." />
+  <title>Contact • My Responsive Site</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">MySite</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">☰</button>
+      <nav id="site-nav" class="nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+          <li><button id="theme-toggle" class="btn btn-ghost" type="button" aria-pressed="false">🌙 Dark</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main" role="main">
+    <section class="container section">
+      <h1 class="section-title">Get in touch</h1>
+      <p class="muted">Form has custom client-side validation + live character count and ARIA announcements.</p>
+
+      <!-- Enhancement 4: Accessible client-side validation -->
+      <form id="contact-form" class="form" novalidate>
+        <div class="form-row">
+          <label for="name">Name <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" required autocomplete="name" />
+          <small class="hint">Required</small>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" />
+          <small class="hint">We’ll never share your email.</small>
+        </div>
+
+        <div class="form-row">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option>General</option>
+            <option>Feedback</option>
+            <option>Support</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="message">Message <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="6" maxlength="500" required></textarea>
+          <div class="flex between">
+            <small class="hint">Max 500 characters</small>
+            <small id="char-count" class="muted" aria-live="polite">0 / 500</small>
+          </div>
+        </div>
+
+        <div class="form-row checkbox-row">
+          <input id="newsletter" name="newsletter" type="checkbox" />
+          <label for="newsletter">Send me occasional updates</label>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Send</button>
+          <button class="btn btn-ghost" type="reset">Reset</button>
+        </div>
+
+        <!-- Live region for errors/success -->
+        <div id="form-status" class="form-status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- Enhancement 5: Plugin embed (Map) with fallback -->
+    <section class="container section">
+      <h2 class="section-title">Find us</h2>
+      <p class="muted">Embedded Google Map (plugin). If it fails, use the fallback link.</p>
+      <div class="map-embed">
+        <iframe
+          title="Map of Kolkata Victoria Memorial"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Victoria%20Memorial%20Kolkata&output=embed">
+        </iframe>
+      </div>
+      <p class="muted">Can’t see the map? <a href="https://www.google.com/maps?q=Victoria%20Memorial%20Kolkata">Open in Google Maps</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> MySite. Contact us anytime.</p>
+      <a class="to-top" href="#top" aria-label="Back to top">↑ Top</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Gallery page demonstrating image use, captions, and a third viewport layout that becomes a table view on wide screens." />
+  <title>Gallery • My Responsive Site</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">MySite</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">☰</button>
+      <nav id="site-nav" class="nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><button id="theme-toggle" class="btn btn-ghost" type="button" aria-pressed="false">🌙 Dark</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main" role="main">
+    <section class="container section">
+      <h1 class="section-title">Gallery</h1>
+      <p class="muted">Images include <code>alt</code> text and captions. They’re lazy-loaded where appropriate.</p>
+
+      <!-- Mobile: 1-col cards; Tablet: 2-col grid; Desktop: 3-col grid -->
+      <div id="gallery-grid" class="gallery-grid">
+        <figure>
+          <img loading="lazy" src="https://picsum.photos/id/1003/800/600" alt="Rocky coastline with crashing waves." />
+          <figcaption>Coastline</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="https://picsum.photos/id/1035/800/600" alt="Fog lifting over a forest valley." />
+          <figcaption>Misty valley</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="https://picsum.photos/id/1040/800/600" alt="A boardwalk through wetlands." />
+          <figcaption>Boardwalk</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="https://picsum.photos/id/1056/800/600" alt="Snow-capped mountains against a blue sky." />
+          <figcaption>Peaks</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="https://picsum.photos/id/106/800/600" alt="Sunset reflecting on still water." />
+          <figcaption>Stillness</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="https://picsum.photos/id/1084/800/600" alt="Road stretching into the desert." />
+          <figcaption>Long road</figcaption>
+        </figure>
+      </div>
+
+      <!-- Enhancement 3: Third viewport layout -->
+      <!-- On very wide screens (>=1200px), we switch to a table view via CSS only -->
+      <div id="gallery-table-wrapper" class="gallery-table-wrapper" aria-hidden="true">
+        <table class="table" aria-describedby="table-desc">
+          <caption id="table-desc">Tabular view appears on wide screens for improved scanning.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Preview</th>
+              <th scope="col">Title</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><img src="https://picsum.photos/id/1003/200/120" alt="" /></td>
+              <td>Coastline</td>
+              <td>Rocky coastline with crashing waves.</td>
+            </tr>
+            <tr>
+              <td><img src="https://picsum.photos/id/1035/200/120" alt="" /></td>
+              <td>Misty valley</td>
+              <td>Fog lifting over a forest valley.</td>
+            </tr>
+            <tr>
+              <td><img src="https://picsum.photos/id/1040/200/120" alt="" /></td>
+              <td>Boardwalk</td>
+              <td>A boardwalk through wetlands.</td>
+            </tr>
+            <tr>
+              <td><img src="https://picsum.photos/id/1056/200/120" alt="" /></td>
+              <td>Peaks</td>
+              <td>Snow-capped mountains against a blue sky.</td>
+            </tr>
+            <tr>
+              <td><img src="https://picsum.photos/id/106/200/120" alt="" /></td>
+              <td>Stillness</td>
+              <td>Sunset reflecting on still water.</td>
+            </tr>
+            <tr>
+              <td><img src="https://picsum.photos/id/1084/200/120" alt="" /></td>
+              <td>Long road</td>
+              <td>Road stretching into the desert.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> MySite. Images from Picsum for demo.</p>
+      <a class="to-top" href="#top" aria-label="Back to top">↑ Top</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
